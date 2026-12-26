@@ -1,0 +1,12 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  TestNG suite file. Maven Surefire reads this when you run "mvn test".
+  It runs one class, TestRunner, which runs all Cucumber feature files.
+-->
+<suite name="Horilla HRMS Suite">
+    <test name="HRMS Cucumber Tests">
+        <classes>
+            <class name="com.hrms.runners.TestRunner"/>
+        </classes>
+    </test>
+</suite>

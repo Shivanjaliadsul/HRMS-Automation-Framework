@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Log4j2 configuration. Log4j2 finds this file automatically on the classpath.
+
+  Pattern fields: time, level, thread, logger name, message.
+  The thread name matters for parallel runs: it shows which test wrote each line.
+-->
+<Configuration status="WARN">
+
+    <Properties>
+        <Property name="log.dir">logs</Property>
+        <Property name="log.pattern">%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%t] %c{1} - %msg%n</Property>
+    </Properties>
+
+    <Appenders>
+        <!-- Console output while running from the terminal or an IDE -->
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="${log.pattern}"/>
+        </Console>
+
+        <!-- File output. A new file starts when the current one reaches 10 MB or the
+             day changes. Old files are compressed to logs/archive. At most 10 are kept. -->
+        <RollingFile name="RollingFile"
+                     fileName="${log.dir}/hrms-automation.log"
+                     filePattern="${log.dir}/archive/hrms-automation-%d{yyyy-MM-dd}-%i.log.gz">
+            <PatternLayout pattern="${log.pattern}"/>
+            <Policies>
+                <TimeBasedTriggeringPolicy/>
+                <SizeBasedTriggeringPolicy size="10 MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="10"/>
+        </RollingFile>
+    </Appenders>
+
+    <Loggers>
+        <!-- Our own code logs at DEBUG for detail. -->
+        <Logger name="com.hrms" level="debug" additivity="false">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="RollingFile"/>
+        </Logger>
+
+        <!-- Everything else (Selenium, Cucumber) logs at INFO to avoid noise. -->
+        <Root level="info">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="RollingFile"/>
+        </Root>
+    </Loggers>
+</Configuration>

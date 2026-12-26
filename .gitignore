@@ -1,0 +1,26 @@
+# Build output
+target/
+
+# Generated test artifacts
+reports/
+screenshots/
+logs/
+
+# Credentials: never commit. The .example file is committed.
+**/secrets.properties
+!**/secrets.properties.example
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Kiro configuration
+.kiro/
+
+# OS files
+Thumbs.db
+.DS_Store
